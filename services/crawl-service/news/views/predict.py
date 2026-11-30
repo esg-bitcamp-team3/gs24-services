@@ -12,8 +12,7 @@ import certifi
 # MongoDB 연결
 try:
     print("MongoDB 연결 시도")
-    client = MongoClient("mongodb+srv://jinpang97:MONGOsj!0122@cluster0.bxnwcsi.mongodb.net/ESG?retryWrites=true&w=majority", tlsCAFile=certifi.where())
-    # client = MongoClient("mongodb://mongo:27017/")
+    client = MongoClient(os.environ["MONGODB_URI"], tlsCAFile=certifi.where())
     db = client["ESG"]
     collection = db["predictRatings"]
     print("MongoDB 연결 성공")
